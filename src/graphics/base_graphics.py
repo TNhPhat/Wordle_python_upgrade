@@ -4,7 +4,7 @@ import pygame
 import math
 
 class Drawable:
-    def __init__(self,scale = 1):
+    def __init__(self,scale = [1,1]):
         self.scale = scale
     
     def lerp_color(self,start_color, end_color, progress):

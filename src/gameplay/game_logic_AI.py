@@ -8,12 +8,12 @@ from sentence_transformers import SentenceTransformer, util
 import requests
 from environment.setttings import PROCESSED_WORDLIST_PATH
 
-class game_process_AI(): 
+class game_process(): 
     def __init__(self):
         self.word_chosen = ""
         self.meaning = ""
         try:
-            self.score_model = SentenceTransformer("./models/all-MiniLM-L6-v2")
+            self.score_model = SentenceTransformer("models\models--sentence-transformers--all-MiniLM-L6-v2\snapshots\c9745ed1d9f207416be6d2e6f8de32d1f16199bf")
         except Exception:
             print("Model not found locally — downloading from Hugging Face...")
             self.score_model = SentenceTransformer("all-MiniLM-L6-v2", cache_folder="./models")
@@ -62,7 +62,7 @@ class game_process_AI():
         The word is '{self.word_chosen}'.
         User wrote: "{user_ans}".
         The correct meaning is "{self.meaning}".
-        Give a short feedback and hint the user sentence to make it closer to the true meaning. The hint should hide the meaning of word
+        Give a short feedback and hint the user sentence to make it closer to the true meaning. The hint should hide the meaning of word. Use only unicode letter
         """
         response = self.suggestion_model.generate_content(prompt)
         return response.text.strip()

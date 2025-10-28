@@ -3,8 +3,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import pygame 
 from pygame.locals import *
 from environment.setttings import BASE_SCREEN_WIDTH,BASE_SCREEN_HEIGHT,TITLE,COLORS,MAX_GUESSES,FPS,FONT_PATH,WIN_STRING,LOSE_STRING,PRESS_ANY_KEY_SRING,WIN_LOSE_FONT_SIZE,PRESSED_ANY_KEY_FONT_SIZE,LINE_SPACE,DEFAULT_BLUR_AMOUNT,DEFAULT_DARK_ALPHA,ICON_PATH
-from graphics.play_scene import PlayScene
-# from engine.sound_manager import SoundManager
+from graphics.play_scene_AI.play_scene import PlayScene
 
 class game_engine:
     def __init__(self):
@@ -15,7 +14,7 @@ class game_engine:
         pygame.display.set_caption(TITLE)
         self.running = False
         self.scale = [1,1]
-        self.scene = PlayScene(self,self.scale)
+        self.scene = PlayScene(self)
         self.playing = True
         self.font_win_lose = pygame.font.Font(FONT_PATH,WIN_LOSE_FONT_SIZE)
         self.font_pressed_key =  pygame.font.Font(FONT_PATH,PRESSED_ANY_KEY_FONT_SIZE)
@@ -35,6 +34,11 @@ class game_engine:
 
     def reset(self):
         self.scene.reset_state()
+        window_width = self.screen.get_width()
+        window_height = self.screen.get_height()
+        self.scale[0] = window_width / BASE_SCREEN_WIDTH
+        self.scale[1] = window_height / BASE_SCREEN_HEIGHT
+        self.update_layout(window_width, window_height)
         self.win = False
         self.lose = False
         self.blured = False
