@@ -43,7 +43,7 @@ Assets and model Drive: [Assets and model Drive link](https://drive.google.com/d
 
 After downloading, extract and place all assets folders into:
 ```
-Wordle_python/
+Wordle_python_upgrade/
 ```
 The folder structure should look like:
 ```
