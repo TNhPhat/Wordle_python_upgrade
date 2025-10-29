@@ -26,6 +26,7 @@ class PlayScene(Scene):
         if score > 80:
             self.game_engine.set_win()
         elif self.number_of_try > 6:
+            self.number_of_try = 0
             self.game_engine.set_lose()
         else:
             self.main_card.set_hint(self.game_logic.AI_hint(user_input))
