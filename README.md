@@ -39,7 +39,7 @@ This is a Python implementation of a game similar to wordle but instead of guess
 ### Prepare 
 Assets and model folder can be downloaded from the link below:
 
-Assets and model Drive: [Assets and model Drive link](hhttps://drive.google.com/drive/folders/1wv3oK9XuN39NmIGoCOv9aj4wf9FemBbv?usp=sharing)
+Assets and model Drive: [Assets and model Drive link](https://drive.google.com/drive/folders/1wv3oK9XuN39NmIGoCOv9aj4wf9FemBbv?usp=sharing)
 
 After downloading, extract and place all assets folders into:
 ```
